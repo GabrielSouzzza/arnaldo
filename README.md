@@ -85,5 +85,3 @@ stateDiagram-v2
 
 **Figma**
 [https://share.google/OrzHx7WYIGYbkGfRi](https://share.google/OrzHx7WYIGYbkGfRi)-website
-
-[https://www.figma.com/proto/tzxKClmH75Z8YXLASqDQJW/Untitled?node-id=0-1&t=svmRdbXXGTkQ3BlT-1](https://www.figma.com/proto/tzxKClmH75Z8YXLASqDQJW/Untitled?node-id=8-3&p=f&t=MxParxsmRqGdJWvQ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=8%3A3)
