@@ -1,0 +1,12 @@
+Entidades sugeridas:
+• USUARIO (id_usuario, nome_apelido, email opcional, senha_hash, data_criacao)
+• MODULO (id_modulo, titulo, descricao, tipo_modulo)
+• ATIVIDADE (id_atividade, id_modulo, titulo, enunciado, nivel, recurso_audio)
+• TENTATIVA (id_tentativa, id_usuario, id_atividade, resposta, acertou, data_hora, duracao_segundos)
+Relacionamentos: um MÓDULO possui várias ATIVIDADES (1:N); um USUÁRIO pode registrar várias
+TENTATIVAS (1:N); uma ATIVIDADE pode aparecer em várias TENTATIVAS (1:N). Assim, USUÁRIO e
+ATIVIDADE relacionam-se indiretamente por meio de TENTATIVA.
+DER textual: USUARIO (1) —— (N) TENTATIVA (N) —— (1) ATIVIDADE (N) —— (1) MODULO.
+Chaves primárias: os campos id_* identificam cada registro. Chaves estrangeiras: ATIVIDADE.id_modulo
+referencia MODULO.id_modulo; TENTATIVA.id_usuario referencia USUARIO.id_usuario;
+TENTATIVA.id_atividade referencia ATIVIDADE.id_atividade.
