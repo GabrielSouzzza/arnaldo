@@ -10,3 +10,50 @@ DER textual: USUARIO (1) —— (N) TENTATIVA (N) —— (1) ATIVIDADE (N) —�
 Chaves primárias: os campos id_* identificam cada registro. Chaves estrangeiras: ATIVIDADE.id_modulo
 referencia MODULO.id_modulo; TENTATIVA.id_usuario referencia USUARIO.id_usuario;
 TENTATIVA.id_atividade referencia ATIVIDADE.id_atividade.
+
+
+Script Potencial:
+
+CREATE DATABASE IF NOT EXISTS alfabetiza_plus
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_unicode_ci;
+USE alfabetiza_plus;
+CREATE TABLE usuario (
+ id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+ nome_apelido VARCHAR(80) NOT NULL,
+ email VARCHAR(150) UNIQUE,
+ senha_hash VARCHAR(255),
+ data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE modulo (
+ id_modulo INT AUTO_INCREMENT PRIMARY KEY,
+ titulo VARCHAR(120) NOT NULL,
+ descricao TEXT,
+ tipo_modulo VARCHAR(40) NOT NULL
+);
+CREATE TABLE atividade (
+ id_atividade INT AUTO_INCREMENT PRIMARY KEY,
+ id_modulo INT NOT NULL,
+ titulo VARCHAR(120) NOT NULL,
+ enunciado TEXT,
+ nivel VARCHAR(30),
+ recurso_audio VARCHAR(255),
+ CONSTRAINT fk_atividade_modulo
+ FOREIGN KEY (id_modulo) REFERENCES modulo(id_modulo)
+);
+CREATE TABLE tentativa (
+ id_tentativa INT AUTO_INCREMENT PRIMARY KEY, Projeto Alfabetiza+ | FATEC Araraquara | 6
+ id_usuario INT NOT NULL,
+ id_atividade INT NOT NULL,
+ resposta TEXT,
+ acertou BOOLEAN,
+ data_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ duracao_segundos INT,
+ CONSTRAINT fk_tentativa_usuario
+ FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+ CONSTRAINT fk_tentativa_atividade
+ FOREIGN KEY (id_atividade) REFERENCES atividade(id_atividade)
+);
+Nota de segurança: a senha nunca deve ser armazenada em texto puro. O campo senha_hash deve receber
+somente um hash gerado por mecanismo apropriado no back-end. Se não houver autenticação no protótipo,
+remova os campos e tabelas que não forem necessários.
